@@ -1,3 +1,6 @@
+const BRAND_TEXT = "Made by @.walnu_";
+const brandText = value => !value || String(value).includes(BRAND_TEXT) ? value : String(value) + "\n\n" + BRAND_TEXT;
+
 const { Client, GatewayIntentBits, EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle, SlashCommandBuilder, PermissionFlagsBits } = require("discord.js");
 
 const { DISCORD_TOKEN, GUILD_ID, VERIFIED_ROLE_ID, WEB_API_URL, WEB_API_SECRET, POLL_INTERVAL_MS = "5000" } = process.env;
@@ -75,19 +78,19 @@ async function pollOnce() {
 client.on("interactionCreate", async interaction => {
   if (!interaction.isChatInputCommand() || interaction.commandName !== "認証パネル") return;
   if (!interaction.inGuild() || interaction.guildId !== GUILD_ID) {
-    return interaction.reply({ content: "このコマンドは設定されたサーバー内で使用してください。", ephemeral: true });
+    return interaction.reply({ content: brandText("このコマンドは設定されたサーバー内で使用してください。"), ephemeral: true });
   }
   const allowed = interaction.memberPermissions?.has(PermissionFlagsBits.Administrator) ||
     interaction.memberPermissions?.has(PermissionFlagsBits.ManageGuild);
   if (!allowed) {
-    return interaction.reply({ content: "このコマンドを使用するにはサーバー管理権限が必要です。", ephemeral: true });
+    return interaction.reply({ content: brandText("このコマンドを使用するにはサーバー管理権限が必要です。"), ephemeral: true });
   }
 
   const embed = new EmbedBuilder()
     .setColor(0x5865F2)
     .setTitle("サーバー認証")
     .setDescription("サーバーに参加した方は、以下のボタンからDiscord認証を行ってください。\\n\\n認証が完了すると、自動的に認証済みロールが付与されます。")
-    .setFooter({ text: "Verify System" });
+    .setFooter({ text: "Verify System • Made by @.walnu_" });
 
   const button = new ButtonBuilder()
     .setLabel("Discordで認証する")
@@ -97,11 +100,11 @@ client.on("interactionCreate", async interaction => {
   const row = new ActionRowBuilder().addComponents(button);
   try {
     await interaction.channel.send({ embeds: [embed], components: [row] });
-    await interaction.reply({ content: "認証パネルを設置しました。", ephemeral: true });
+    await interaction.reply({ content: brandText("認証パネルを設置しました。"), ephemeral: true });
   } catch (error) {
     console.error("Could not send verification panel:", error.message);
     if (!interaction.replied && !interaction.deferred) {
-      await interaction.reply({ content: "認証パネルを設置できませんでした。Botのチャンネル権限を確認してください。", ephemeral: true }).catch(() => {});
+      await interaction.reply({ content: brandText("認証パネルを設置できませんでした。Botのチャンネル権限を確認してください。"), ephemeral: true }).catch(() => {});
     }
   }
 });
