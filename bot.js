@@ -1,4 +1,4 @@
-const BRAND_TEXT = "Made by @.walnu_";
+const BRAND_TEXT = "Made by @.walnut_";
 const brandText = value => !value || String(value).includes(BRAND_TEXT) ? value : String(value) + "\n\n" + BRAND_TEXT;
 
 const { Client, GatewayIntentBits, EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle, SlashCommandBuilder, PermissionFlagsBits } = require("discord.js");
@@ -90,7 +90,7 @@ client.on("interactionCreate", async interaction => {
     .setColor(0x5865F2)
     .setTitle("サーバー認証")
     .setDescription("サーバーに参加した方は、以下のボタンからDiscord認証を行ってください。\\n\\n認証が完了すると、自動的に認証済みロールが付与されます。")
-    .setFooter({ text: "Verify System • Made by @.walnu_" });
+    .setFooter({ text: "Verify System • Made by @.walnut_" });
 
   const button = new ButtonBuilder()
     .setLabel("Discordで認証する")
